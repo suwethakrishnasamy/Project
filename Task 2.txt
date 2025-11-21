@@ -1,0 +1,72 @@
+import java.util.Scanner;
+ abstract class  Employee
+{
+    private double salary;
+    private double HouseRent;
+    private double ElectricityBill;
+    
+    public void creditedAmount(double amount){
+        if(amount>0){
+            salary+=amount;
+        }
+    }
+    public void  setHouseRent(double amount){
+        if(amount>0 && amount<salary){
+            HouseRent=amount;
+        }
+    }
+    public void  setElectricityBill(double amount){
+        if(amount>0 && amount<salary){
+            ElectricityBill=amount;
+        }
+    }
+    public double getsalary(){
+        return salary;
+    }
+    public double getHouseRent(){
+        return HouseRent;
+    }
+    public double getElectricityBill(){
+        return ElectricityBill;
+    }
+    public abstract double  Expense();
+}
+ class saving extends Employee
+{
+    public double Expense(){
+        double Expense=getHouseRent()+getElectricityBill();
+        double saving=getsalary()-Expense;
+        System.out.println("Expense:" +Expense );
+        System.out.println("saving:" +saving );
+        return saving;
+    }
+}
+
+public class Main {
+public static void main (String[] args){
+    Scanner sc=new Scanner(System.in);
+    System.out.println("Enter salary:");
+    double salary=sc.nextDouble();
+     System.out.println("Enter HouseRent:");
+    double HouseRent=sc.nextDouble();
+     System.out.println("Enter ElectricityBill:");
+    double ElectricityBill=sc.nextDouble();
+saving obj=new saving();
+obj.creditedAmount(salary);
+obj.setHouseRent(HouseRent);
+obj.setElectricityBill(ElectricityBill);
+obj.Expense();
+
+}
+}
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,54 @@
+import java.util.Scanner;
+
+class payoutofbound extends Exception {
+    public payoutofbound(String msg) {
+        super(msg);
+    }
+}
+
+public class Main{
+    
+    static void checkMonthlyPay(int month, double salary) throws payoutofbound
+    {
+        double minPay = 30000;
+        double maxPay = 100000;
+        
+        if (month < 1 || month > 12) 
+        {
+            throw new payoutofbound("Invalid month! Please enter 1–12");
+        }
+        else if (salary <= 0) {
+            throw new payoutofbound("Salary is not paid for the month " + month +"!");
+        }
+        else if (salary < minPay) {
+            throw new payoutofbound("Pay is below minimum range for the month " + month);
+        }
+        else if (salary > maxPay) {
+            throw new payoutofbound("Pay exceeds the limit for the month " + month);
+        }
+        else {
+            System.out.println("Salary for the month " + month + " is correctly paid:" + salary);
+        }
+    }
+
+  
+    public static void main(String[] args) {
+        Scanner sc = new Scanner(System.in);
+        
+        System.out.println("Enter the month (1–12): ");
+        int month = sc.nextInt();
+        
+        System.out.println("Enter salary for that month: ");
+        double salary = sc.nextDouble();
+        
+        try {
+            checkMonthlyPay(month, salary);
+        } 
+        catch (payoutofbound e) {
+            System.out.println("Exception caught: " + e.getMessage());
+        }
+        
+        System.out.println("Salary verification completed.");
+        sc.close();
+    }
+}
